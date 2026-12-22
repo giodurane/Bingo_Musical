@@ -4,7 +4,7 @@
     /* =========================================================
        CONSTANTES Y DATOS ORIGINALES
     ========================================================= */
-    const DEFAULT_SPOTIFY_URL = "https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&pt=26d4f62d995a1413f97bcb8ae071170";
+    const DEFAULT_SPOTIFY_URL = "https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=f42494573d154737";
     const DEFAULT_TITLE = "Bingo Musical Navideño";
     const PLAYLIST_STORAGE_KEY = "bingomusical_v2_playlist";
 
