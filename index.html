@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const saved = localStorage.getItem("bingonav_color_scheme");
+            if (saved === "light" || saved === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = saved;
+            }
+        } catch (e) {}
+    </script>
+    <title>Bingo Musical — Formato Clásico 3×9 + Spotify</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f2c'/%3E%3Cpolygon points='32,8 16,30 24,30 12,48 52,48 40,30 48,30' fill='%2322c55e'/%3E%3Crect x='27' y='48' width='10' height='9' rx='2' fill='%23ffb703'/%3E%3Ccircle cx='32' cy='9' r='4' fill='%23ffb703'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <style id="dynamic-page-style">
+        @page { size: A4 portrait; margin: 0; }
+    </style>
+    <script src="./qr.js" defer></script>
+    <script src="./spotify-playlist.js" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+<body class="mode-print">
+
+    <header class="app-header no-print">
+        <a href="#main-content" class="skip-link visually-hidden">Saltar al contenido principal</a>
+
+        <div class="header-top-bar">
+            <div class="theme-switcher" role="group" aria-label="Tema visual">
+                <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">Auto</button>
+                <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Claro</button>
+                <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Oscuro</button>
+            </div>
+        </div>
+
+        <h1 class="app-title"><span aria-hidden="true">🎶</span> Bingo Musical <span aria-hidden="true">🎧</span></h1>
+        <p class="app-subtitle">Formato clásico español <strong>3×9</strong> · Carga cualquier playlist de Spotify o juega con tus listas</p>
+
+        <nav aria-label="Modos de Bingo">
+            <div class="tabs-list" role="tablist" aria-label="Modos de Bingo">
+                <button type="button" class="tab-btn" id="tab-print" role="tab" aria-selected="true" tabindex="0">
+                    🖨️ Imprimir cartones
+                </button>
+                <button type="button" class="tab-btn" id="tab-play" role="tab" aria-selected="false" tabindex="-1">
+                    🎮 Jugar en pantalla
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             VISTA: IMPRIMIR CARTONES 3×9
+        ========================================================= -->
+        <section id="view-print" role="tabpanel" aria-labelledby="tab-print">
+            <div class="panel no-print">
+                <h2 id="main-content" class="panel-heading" tabindex="-1">Configuración e impresión de cartones</h2>
+
+                <div class="panel-grid">
+                    <div class="field">
+                        <label for="card-count">Número de cartones</label>
+                        <input type="number" id="card-count" min="1" max="120" value="12">
+                    </div>
+
+                    <div class="field">
+                        <label for="start-num">Empezar numeración en #</label>
+                        <input type="number" id="start-num" min="1" max="999" value="1">
+                    </div>
+
+                    <div class="field">
+                        <label for="cards-per-page">Cartones por hoja A4</label>
+                        <select id="cards-per-page">
+                            <option value="3" selected>3 por hoja (A4 vertical — clásico)</option>
+                            <option value="4">4 por hoja (A4 vertical — compacto)</option>
+                            <option value="2">2 por hoja (A4 vertical — letra grande)</option>
+                            <option value="1">1 por hoja (A4 horizontal — extra grande)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="print-theme">Tema visual del cartón</label>
+                        <select id="print-theme">
+                            <option value="festive" selected>Navidad festivo (rojo y verde)</option>
+                            <option value="classic">Clásico suave (ahorro de tinta)</option>
+                            <option value="bw">Blanco y negro (láser / fotocopia)</option>
+                            <option value="gala">Gala dorada (negro y champán)</option>
+                            <option value="neon">Fiesta neón (púrpura y cian)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="blank-style">Diseño de los 12 huecos</label>
+                        <select id="blank-style">
+                            <option value="icons" selected>Iconos vectoriales</option>
+                            <option value="hatch">Trama clásica diagonal</option>
+                            <option value="solid">Color sólido suave</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="custom-title">Título del cartón (editable)</label>
+                        <input type="text" id="custom-title" value="Bingo Musical Navideño" maxlength="52">
+                    </div>
+                </div>
+
+                <div class="checks-row">
+                    <label for="opt-sort-cols"><input type="checkbox" id="opt-sort-cols" checked><span>Ordenar canciones A→Z por columnas (más fácil buscar)</span></label>
+                    <label for="opt-player-line"><input type="checkbox" id="opt-player-line" checked><span>Línea para nombre del jugador</span></label>
+                    <label for="opt-host-sheet"><input type="checkbox" id="opt-host-sheet" checked><span>Hoja de control del presentador</span></label>
+                    <label for="opt-qr-host"><input type="checkbox" id="opt-qr-host" checked><span>QR de Spotify en la hoja de control</span></label>
+                    <label for="opt-qr-cards"><input type="checkbox" id="opt-qr-cards" checked><span>Mini QR de Spotify en cada cartón</span></label>
+                    <label for="opt-slips"><input type="checkbox" id="opt-slips"><span>Papeletas recortables para sorteo</span></label>
+                </div>
+
+                <div class="actions-row">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="btn-print">
+                            🖨️ Imprimir / Guardar PDF
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="btn-shuffle">
+                            🔀 Barajar nuevos cartones
+                        </button>
+                    </div>
+                    <div class="summary-badge" id="print-summary">
+                        Cargando…
+                    </div>
+                </div>
+
+                <div class="spotify-loader" id="spotify-loader">
+                    <div class="spotify-loader-head">
+                        <div class="spotify-loader-title">
+                            <span aria-hidden="true">🎧</span> Cargar canciones desde cualquier playlist de Spotify
+                        </div>
+                        <button type="button" class="btn btn-neutral btn-sm" id="btn-spotify-auth">🔗 Conectar con Spotify</button>
+                    </div>
+                    <div class="spotify-loader-row">
+                        <label for="spotify-playlist-input" class="visually-hidden">Enlace o URI de la playlist de Spotify</label>
+                        <input type="url" id="spotify-playlist-input" placeholder="Pega aquí el enlace de Spotify (https://open.spotify.com/playlist/...)" autocomplete="off">
+                        <button type="button" class="btn btn-spotify" id="btn-load-playlist">📥 Cargar playlist</button>
+                    </div>
+                    <div class="spotify-loader-options">
+                        <label for="opt-clean-titles"><input type="checkbox" id="opt-clean-titles" checked><span>Limpiar coletillas en títulos (ej. <em>- Remastered</em>, <em>feat.</em>)</span></label>
+                        <span class="spotify-load-status" id="spotify-load-status" role="status" aria-live="polite"></span>
+                    </div>
+                    <details class="spotify-setup" id="spotify-setup-details">
+                        <summary>⚙️ Configurar Client ID de Spotify (solo la primera vez)</summary>
+                        <p class="spotify-setup-help">
+                            Como esta web funciona 100% en GitHub Pages sin servidor, utiliza <strong>Spotify OAuth PKCE</strong>. Crea una app gratuita en <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Spotify Developer Dashboard</a>, añade esta <strong>Redirect URI</strong> exacta y pega abajo tu <code>Client ID</code>:
+                        </p>
+                        <div class="spotify-redirect-row">
+                            <span>Redirect URI:</span>
+                            <code id="spotify-redirect-uri"></code>
+                            <button type="button" class="btn btn-neutral btn-sm" id="btn-copy-redirect">📋 Copiar URI</button>
+                        </div>
+                        <div class="spotify-client-row">
+                            <label for="spotify-client-id" class="visually-hidden">Client ID de Spotify</label>
+                            <input type="text" id="spotify-client-id" placeholder="Pega tu Client ID (32 caracteres)" autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-save-client-id">💾 Guardar Client ID</button>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="spotify-bar">
+                    <button type="button" class="spotify-qr-thumb" id="panel-qr-thumb" aria-label="Ampliar código QR de la playlist de Spotify"></button>
+                    <div class="spotify-info">
+                        <div class="spotify-info-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M16.9 10.6c-2.9-1.7-7.6-1.9-10.4-1-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.2-1 8.4-.8 11.7 1.2.4.2.5.7.3 1.1-.2.3-.7.4-1.1.2zm-.1 2.8c-.2.3-.6.4-.9.2-2.4-1.5-6.1-1.9-8.9-1-.3.1-.7-.1-.8-.4-.1-.3.1-.7.4-.8 3.2-1 7.2-.5 10 1.2.3.2.4.5.2.8zm-1.1 2.7c-.2.2-.5.3-.7.1-2-1.2-4.6-1.5-7.6-.8-.3.1-.6-.1-.6-.4-.1-.3.1-.6.4-.6 3.3-.8 6.1-.4 8.4 1 .2.1.3.4.1.7z" fill="#fff"/></svg>
+                            Playlist de Spotify para jugar
+                        </div>
+                        <p class="spotify-info-desc">Escanea el código QR con el móvil (o pulsa en él para ampliarlo) y pon la lista en aleatorio. Tanto el QR como el enlace directo funcionan de forma local.</p>
+                        <a class="spotify-url-preview" href="https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170" target="_blank" rel="noopener noreferrer">https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170</a>
+                        <div class="copy-toast" id="copy-toast-panel" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="spotify-actions">
+                        <a class="btn btn-spotify" href="https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170" target="_blank" rel="noopener noreferrer">▶ Abrir Spotify</a>
+                        <button type="button" class="btn btn-neutral" id="btn-copy-panel">📋 Copiar enlace</button>
+                        <button type="button" class="btn btn-gold" id="btn-open-qr-panel">🔍 Ampliar QR</button>
+                    </div>
+                </div>
+
+                <details class="songs-editor" id="songs-details">
+                    <summary>🎵 Editar lista de canciones (<span id="song-count-summary">24</span> canciones · <span id="combos-summary">1.307.504</span> combinaciones)</summary>
+                    <div class="songs-help">
+                        <strong>¡Ventaja del formato español 3×9!</strong> Como cada cartón lleva solo <strong>15 canciones</strong> (5 en cada fila) y <strong>12 huecos</strong>, con tus 24 canciones ya salen <strong>1.307.504 combinaciones distintas</strong> sin necesidad de añadir más. Si actualizas la lista aquí, recuerda comprobar que coincida con tu playlist de Spotify.
+                    </div>
+                    <div class="songs-meta">
+                        <span id="songs-status-msg" role="status" aria-live="polite"></span>
+                        <span>Una canción por línea (mínimo 15; recomendado 20 o más)</span>
+                    </div>
+                    <label for="songs-input" class="visually-hidden">Lista de canciones (una por línea)</label>
+                    <textarea id="songs-input" spellcheck="false"></textarea>
+                    <div class="songs-btn-row">
+                        <button type="button" class="btn btn-secondary" id="btn-apply-songs">
+                            ✅ Aplicar lista y regenerar
+                        </button>
+                        <button type="button" class="btn btn-gold" id="btn-add-extra">
+                            ➕ Añadir 12 villancicos extra
+                        </button>
+                        <button type="button" class="btn btn-neutral" id="btn-reset-songs">
+                            ↺ Restaurar lista original
+                        </button>
+                    </div>
+                </details>
+
+                <div class="tip-print">
+                    <strong>Truco al imprimir:</strong> Selecciona tamaño <em>A4</em>, márgenes <em>Ninguno o Predeterminado</em> y activa la casilla <strong>«Gráficos de fondo»</strong> en Chrome/Edge para que salgan los colores festivos y los adornos de los huecos vacíos. Si quieres compartirlos por WhatsApp, elige como destino <em>«Guardar como PDF»</em>.
+                </div>
+            </div>
+
+            <div id="print-preview"></div>
+        </section>
+
+        <!-- =========================================================
+             VISTA: JUGAR EN PANTALLA (CARTÓN 3×9)
+        ========================================================= -->
+        <section id="view-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+            <h2 class="visually-hidden">Jugar al Bingo Musical en pantalla</h2>
+
+            <div class="play-controls no-print">
+                <button type="button" class="btn btn-gold" id="btn-new-play">🔀 Nuevo cartón aleatorio</button>
+                <button type="button" class="btn btn-neutral" id="btn-clear-play">🧹 Reiniciar casillas</button>
+                <a class="btn btn-spotify" href="https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170" target="_blank" rel="noopener noreferrer">▶ Playlist Spotify</a>
+                <button type="button" class="btn btn-neutral" id="btn-open-qr-play">📱 Ver QR</button>
+            </div>
+
+            <div class="play-spotify-bar no-print">
+                <button type="button" class="spotify-qr-thumb" id="play-qr-thumb" aria-label="Ampliar código QR de la playlist de Spotify"></button>
+                <div class="spotify-info">
+                    <div class="spotify-info-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M16.9 10.6c-2.9-1.7-7.6-1.9-10.4-1-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.2-1 8.4-.8 11.7 1.2.4.2.5.7.3 1.1-.2.3-.7.4-1.1.2zm-.1 2.8c-.2.3-.6.4-.9.2-2.4-1.5-6.1-1.9-8.9-1-.3.1-.7-.1-.8-.4-.1-.3.1-.7.4-.8 3.2-1 7.2-.5 10 1.2.3.2.4.5.2.8zm-1.1 2.7c-.2.2-.5.3-.7.1-2-1.2-4.6-1.5-7.6-.8-.3.1-.6-.1-.6-.4-.1-.3.1-.6.4-.6 3.3-.8 6.1-.4 8.4 1 .2.1.3.4.1.7z" fill="#fff"/></svg>
+                        Escucha la playlist oficial en Spotify
+                    </div>
+                    <p class="spotify-info-desc">Escanea el código QR o pulsa en el enlace directo para reproducir la lista de villancicos durante la partida:</p>
+                    <a class="spotify-url-preview" href="https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170" target="_blank" rel="noopener noreferrer">https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170</a>
+                </div>
+            </div>
+
+            <p class="rotate-hint no-print">🔄 Desliza en horizontal o gira el móvil para ver las 9 columnas a la vez</p>
+
+            <div class="play-card-scroll">
+                <div class="play-card-shell">
+                    <div class="play-card-header">
+                        <strong id="play-card-title">🎶 Bingo Musical Navideño</strong>
+                        <span>Cartón 3×9 · 15 canciones</span>
+                    </div>
+                    <div class="play-grid-3x9" id="play-grid"></div>
+                    <div class="play-card-footer">
+                        <span>Línea = 1 fila completa (5) · Bingo = las 15 canciones</span>
+                        <span id="play-counter">Aciertos: 0 / 15 · Líneas: 0 / 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="play-status" id="play-status" role="status" aria-live="polite" aria-atomic="true">¡Haz clic en las canciones según vayan sonando!</div>
+        </section>
+    </main>
+
+    <footer class="app-footer no-print">¡El primero en completar una fila canta ¡LÍNEA! y quien complete las 15 grita ¡BINGO! 🎶</footer>
+
+    <!-- Modal QR ampliado (<dialog> nativo) -->
+    <dialog id="qr-modal" class="qr-dialog no-print" closedby="any" aria-labelledby="qr-modal-title">
+        <div class="qr-modal-box">
+            <button type="button" class="qr-modal-close" id="btn-close-modal" aria-label="Cerrar diálogo de código QR">×</button>
+            <h1 id="qr-modal-title">🎵 Playlist de Spotify</h1>
+            <p>Apunta con la cámara del móvil para abrir la lista de canciones y empezar el bingo</p>
+            <div class="qr-modal-frame" id="modal-qr-frame"></div>
+            <div class="qr-modal-actions">
+                <a class="btn btn-spotify" href="https://open.spotify.com/playlist/11nQ1ukSMGcMz7pSddt2SG?si=2f9b68ed88e34d3c&amp;pt=26d4f62d995a1413f97bcb8ae071170" target="_blank" rel="noopener noreferrer">▶ Abrir Spotify</a>
+                <button type="button" class="btn btn-neutral" id="btn-copy-modal">📋 Copiar enlace</button>
+            </div>
+            <div class="copy-toast qr-modal-toast" id="copy-toast-modal" role="status" aria-live="polite"></div>
+        </div>
+    </dialog>
+
+</body>
+</html>

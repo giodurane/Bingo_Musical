@@ -1,0 +1,2289 @@
+@layer reset, base, theme, components, utilities, print;
+
+@layer reset {
+  html,
+  body,
+  header,
+  main,
+  footer,
+  section,
+  article,
+  aside,
+  nav,
+  div,
+  p,
+  h1,
+  h2,
+  h3,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  dialog,
+  a,
+  span,
+  details,
+  summary,
+  svg {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer theme {
+  :root {
+    /* Soporte dual claro/oscuro sincronizable con <meta name="color-scheme"> */
+    color-scheme: light dark;
+
+    /* Tokens literales: Navidad Clásica (Claro) */
+    --bg-page-light: #0b4f2c;
+    --bg-surface-light: #ffffff;
+    --bg-surface-soft-light: #fffdf7;
+    --bg-surface-muted-light: #f1f5f9;
+    --bg-spotify-light: #f0fdf4;
+    --bg-help-light: #fff8e6;
+    --bg-tabs-light: rgba(0, 0, 0, 0.28);
+
+    --text-primary-light: #1f2937;
+    --text-secondary-light: #374151;
+    --text-muted-light: #4b5563;
+    --text-on-page-light: #ffffff;
+    --text-on-page-soft-light: #dcfce7;
+
+    --border-subtle-light: #cbd5e1;
+    --border-divider-light: #e5e7eb;
+    --border-spotify-light: #86efac;
+
+    --red-main-light: #c81d25;
+    --red-deep-light: #9b111e;
+    --green-dark-light: #0b4f2c;
+    --green-mid-light: #2b9348;
+    --green-action-light: #166534;
+    --green-link-light: #166534;
+    --gold-light: #ffb703;
+    --gold-fg-light: #111827;
+
+    --spotify-btn-bg-light: #15803d;
+    --spotify-btn-bg-hover-light: #166534;
+    --spotify-btn-fg-light: #ffffff;
+    --neutral-btn-bg-light: #e9ecef;
+    --neutral-btn-fg-light: #1f2937;
+
+    --tab-active-bg-light: #ffffff;
+    --tab-active-fg-light: #0b4f2c;
+    --tab-idle-fg-light: #e9f5ee;
+
+    --status-ok-light: #15803d;
+    --status-warn-light: #9a3412;
+    --status-err-light: #b91c1c;
+    --status-play-light: #fde68a;
+
+    --focus-page-light: #ffb703;
+    --focus-panel-light: #0b4f2c;
+    --accent-light: #c81d25;
+    --scrollbar-track-light: #07381f;
+    --scrollbar-thumb-light: #6ee7b7;
+    --selection-bg-light: #ffb703;
+    --selection-fg-light: #111827;
+
+    /* Tokens literales: Nochebuena (Oscuro) */
+    --bg-page-dark: #062315;
+    --bg-surface-dark: #0f291e;
+    --bg-surface-soft-dark: #133325;
+    --bg-surface-muted-dark: #173d2c;
+    --bg-spotify-dark: #0b2d1d;
+    --bg-help-dark: #26200d;
+    --bg-tabs-dark: rgba(0, 0, 0, 0.42);
+
+    --text-primary-dark: #f3f7f4;
+    --text-secondary-dark: #d1e7d9;
+    --text-muted-dark: #b7d7c4;
+    --text-on-page-dark: #f3f7f4;
+    --text-on-page-soft-dark: #c8dfd1;
+
+    --border-subtle-dark: #2e6049;
+    --border-divider-dark: #234d3a;
+    --border-spotify-dark: #22c55e;
+
+    --red-main-dark: #c81d25;
+    --red-deep-dark: #7f1d1d;
+    --green-dark-dark: #6ee7b7;
+    --green-mid-dark: #22c55e;
+    --green-action-dark: #22c55e;
+    --green-link-dark: #4ade80;
+    --gold-dark: #fbbf24;
+    --gold-fg-dark: #111827;
+
+    --spotify-btn-bg-dark: #1db954;
+    --spotify-btn-bg-hover-dark: #22c55e;
+    --spotify-btn-fg-dark: #052e16;
+    --neutral-btn-bg-dark: #1e3a2c;
+    --neutral-btn-fg-dark: #f3f7f4;
+
+    --tab-active-bg-dark: #22c55e;
+    --tab-active-fg-dark: #052e16;
+    --tab-idle-fg-dark: #e2f3e8;
+
+    --status-ok-dark: #4ade80;
+    --status-warn-dark: #fbbf24;
+    --status-err-dark: #fca5a5;
+    --status-play-dark: #fde68a;
+
+    --focus-page-dark: #fbbf24;
+    --focus-panel-dark: #fbbf24;
+    --accent-dark: #22c55e;
+    --scrollbar-track-dark: #04170e;
+    --scrollbar-thumb-dark: #4ade80;
+    --selection-bg-dark: #fbbf24;
+    --selection-fg-dark: #111827;
+
+    /* Tokens fijos navideños para cartones impresos (siempre papel claro) */
+    --green-dark: #0b4f2c;
+    --green-mid: #2b9348;
+    --green-soft: #d4edda;
+    --red-main: #c81d25;
+    --red-deep: #9b111e;
+    --gold: #ffb703;
+    --cream: #fffdf7;
+    --border-cut: #8c8c8c;
+
+    /* Tokens semánticos por defecto (Modo Claro) */
+    --bg-page: var(--bg-page-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-surface-soft: var(--bg-surface-soft-light);
+    --bg-surface-muted: var(--bg-surface-muted-light);
+    --bg-spotify: var(--bg-spotify-light);
+    --bg-help: var(--bg-help-light);
+    --bg-tabs: var(--bg-tabs-light);
+
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --text-muted: var(--text-muted-light);
+    --text-on-page: var(--text-on-page-light);
+    --text-on-page-soft: var(--text-on-page-soft-light);
+
+    --border-subtle: var(--border-subtle-light);
+    --border-divider: var(--border-divider-light);
+    --border-spotify: var(--border-spotify-light);
+
+    --brand-red: var(--red-main-light);
+    --brand-red-deep: var(--red-deep-light);
+    --brand-green-heading: var(--green-dark-light);
+    --brand-green-action: var(--green-action-light);
+    --brand-green-action-fg: #ffffff;
+    --brand-green-link: var(--green-link-light);
+    --brand-gold: var(--gold-light);
+    --brand-gold-fg: var(--gold-fg-light);
+
+    --spotify-btn-bg: var(--spotify-btn-bg-light);
+    --spotify-btn-bg-hover: var(--spotify-btn-bg-hover-light);
+    --spotify-btn-fg: var(--spotify-btn-fg-light);
+    --neutral-btn-bg: var(--neutral-btn-bg-light);
+    --neutral-btn-fg: var(--neutral-btn-fg-light);
+
+    --tab-active-bg: var(--tab-active-bg-light);
+    --tab-active-fg: var(--tab-active-fg-light);
+    --tab-idle-fg: var(--tab-idle-fg-light);
+
+    --status-ok: var(--status-ok-light);
+    --status-warn: var(--status-warn-light);
+    --status-err: var(--status-err-light);
+    --status-play: var(--status-play-light);
+
+    --focus-ring: var(--focus-page-light);
+    --focus-panel-ring: var(--focus-panel-light);
+    --brand-accent: var(--accent-light);
+    --scrollbar-track: var(--scrollbar-track-light);
+    --scrollbar-thumb: var(--scrollbar-thumb-light);
+    --selection-bg: var(--selection-bg-light);
+    --selection-fg: var(--selection-fg-light);
+  }
+
+  /* Reflejo explícito del <meta name="color-scheme"> en CSS */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Fallback para navegadores sin light-dark() cuando el sistema es oscuro */
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg-page: var(--bg-page-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-surface-soft: var(--bg-surface-soft-dark);
+      --bg-surface-muted: var(--bg-surface-muted-dark);
+      --bg-spotify: var(--bg-spotify-dark);
+      --bg-help: var(--bg-help-dark);
+      --bg-tabs: var(--bg-tabs-dark);
+
+      --text-primary: var(--text-primary-dark);
+      --text-secondary: var(--text-secondary-dark);
+      --text-muted: var(--text-muted-dark);
+      --text-on-page: var(--text-on-page-dark);
+      --text-on-page-soft: var(--text-on-page-soft-dark);
+
+      --border-subtle: var(--border-subtle-dark);
+      --border-divider: var(--border-divider-dark);
+      --border-spotify: var(--border-spotify-dark);
+
+      --brand-red: var(--red-main-dark);
+      --brand-red-deep: var(--red-deep-dark);
+      --brand-green-heading: var(--green-dark-dark);
+      --brand-green-action: var(--green-action-dark);
+      --brand-green-action-fg: #052e16;
+      --brand-green-link: var(--green-link-dark);
+      --brand-gold: var(--gold-dark);
+      --brand-gold-fg: var(--gold-fg-dark);
+
+      --spotify-btn-bg: var(--spotify-btn-bg-dark);
+      --spotify-btn-bg-hover: var(--spotify-btn-bg-hover-dark);
+      --spotify-btn-fg: var(--spotify-btn-fg-dark);
+      --neutral-btn-bg: var(--neutral-btn-bg-dark);
+      --neutral-btn-fg: var(--neutral-btn-fg-dark);
+
+      --tab-active-bg: var(--tab-active-bg-dark);
+      --tab-active-fg: var(--tab-active-fg-dark);
+      --tab-idle-fg: var(--tab-idle-fg-dark);
+
+      --status-ok: var(--status-ok-dark);
+      --status-warn: var(--status-warn-dark);
+      --status-err: var(--status-err-dark);
+      --status-play: var(--status-play-dark);
+
+      --focus-ring: var(--focus-page-dark);
+      --focus-panel-ring: var(--focus-panel-dark);
+      --brand-accent: var(--accent-dark);
+      --scrollbar-track: var(--scrollbar-track-dark);
+      --scrollbar-thumb: var(--scrollbar-thumb-dark);
+      --selection-bg: var(--selection-bg-dark);
+      --selection-fg: var(--selection-fg-dark);
+    }
+  }
+
+  /* Fallback explícito si el usuario fija content="dark" sin light-dark() */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-surface-soft: var(--bg-surface-soft-dark);
+    --bg-surface-muted: var(--bg-surface-muted-dark);
+    --bg-spotify: var(--bg-spotify-dark);
+    --bg-help: var(--bg-help-dark);
+    --bg-tabs: var(--bg-tabs-dark);
+
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-on-page: var(--text-on-page-dark);
+    --text-on-page-soft: var(--text-on-page-soft-dark);
+
+    --border-subtle: var(--border-subtle-dark);
+    --border-divider: var(--border-divider-dark);
+    --border-spotify: var(--border-spotify-dark);
+
+    --brand-red: var(--red-main-dark);
+    --brand-red-deep: var(--red-deep-dark);
+    --brand-green-heading: var(--green-dark-dark);
+    --brand-green-action: var(--green-action-dark);
+    --brand-green-action-fg: #052e16;
+    --brand-green-link: var(--green-link-dark);
+    --brand-gold: var(--gold-dark);
+    --brand-gold-fg: var(--gold-fg-dark);
+
+    --spotify-btn-bg: var(--spotify-btn-bg-dark);
+    --spotify-btn-bg-hover: var(--spotify-btn-bg-hover-dark);
+    --spotify-btn-fg: var(--spotify-btn-fg-dark);
+    --neutral-btn-bg: var(--neutral-btn-bg-dark);
+    --neutral-btn-fg: var(--neutral-btn-fg-dark);
+
+    --tab-active-bg: var(--tab-active-bg-dark);
+    --tab-active-fg: var(--tab-active-fg-dark);
+    --tab-idle-fg: var(--tab-idle-fg-dark);
+
+    --status-ok: var(--status-ok-dark);
+    --status-warn: var(--status-warn-dark);
+    --status-err: var(--status-err-dark);
+    --status-play: var(--status-play-dark);
+
+    --focus-ring: var(--focus-page-dark);
+    --focus-panel-ring: var(--focus-panel-dark);
+    --brand-accent: var(--accent-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --selection-bg: var(--selection-bg-dark);
+    --selection-fg: var(--selection-fg-dark);
+  }
+
+  /* Mejora progresiva moderna con light-dark() */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+      --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+      --bg-surface-soft: light-dark(var(--bg-surface-soft-light), var(--bg-surface-soft-dark));
+      --bg-surface-muted: light-dark(var(--bg-surface-muted-light), var(--bg-surface-muted-dark));
+      --bg-spotify: light-dark(var(--bg-spotify-light), var(--bg-spotify-dark));
+      --bg-help: light-dark(var(--bg-help-light), var(--bg-help-dark));
+      --bg-tabs: light-dark(var(--bg-tabs-light), var(--bg-tabs-dark));
+
+      --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+      --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+      --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+      --text-on-page: light-dark(var(--text-on-page-light), var(--text-on-page-dark));
+      --text-on-page-soft: light-dark(var(--text-on-page-soft-light), var(--text-on-page-soft-dark));
+
+      --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+      --border-divider: light-dark(var(--border-divider-light), var(--border-divider-dark));
+      --border-spotify: light-dark(var(--border-spotify-light), var(--border-spotify-dark));
+
+      --brand-red: light-dark(var(--red-main-light), var(--red-main-dark));
+      --brand-red-deep: light-dark(var(--red-deep-light), var(--red-deep-dark));
+      --brand-green-heading: light-dark(var(--green-dark-light), var(--green-dark-dark));
+      --brand-green-action: light-dark(var(--green-action-light), var(--green-action-dark));
+      --brand-green-action-fg: light-dark(#ffffff, #052e16);
+      --brand-green-link: light-dark(var(--green-link-light), var(--green-link-dark));
+      --brand-gold: light-dark(var(--gold-light), var(--gold-dark));
+      --brand-gold-fg: light-dark(var(--gold-fg-light), var(--gold-fg-dark));
+
+      --spotify-btn-bg: light-dark(var(--spotify-btn-bg-light), var(--spotify-btn-bg-dark));
+      --spotify-btn-bg-hover: light-dark(var(--spotify-btn-bg-hover-light), var(--spotify-btn-bg-hover-dark));
+      --spotify-btn-fg: light-dark(var(--spotify-btn-fg-light), var(--spotify-btn-fg-dark));
+      --neutral-btn-bg: light-dark(var(--neutral-btn-bg-light), var(--neutral-btn-bg-dark));
+      --neutral-btn-fg: light-dark(var(--neutral-btn-fg-light), var(--neutral-btn-fg-dark));
+
+      --tab-active-bg: light-dark(var(--tab-active-bg-light), var(--tab-active-bg-dark));
+      --tab-active-fg: light-dark(var(--tab-active-fg-light), var(--tab-active-fg-dark));
+      --tab-idle-fg: light-dark(var(--tab-idle-fg-light), var(--tab-idle-fg-dark));
+
+      --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
+      --status-warn: light-dark(var(--status-warn-light), var(--status-warn-dark));
+      --status-err: light-dark(var(--status-err-light), var(--status-err-dark));
+      --status-play: light-dark(var(--status-play-light), var(--status-play-dark));
+
+      --focus-ring: light-dark(var(--focus-page-light), var(--focus-page-dark));
+      --focus-panel-ring: light-dark(var(--focus-panel-light), var(--focus-panel-dark));
+      --brand-accent: light-dark(var(--accent-light), var(--accent-dark));
+      --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+      --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+      --selection-bg: light-dark(var(--selection-bg-light), var(--selection-bg-dark));
+      --selection-fg: light-dark(var(--selection-fg-light), var(--selection-fg-dark));
+    }
+  }
+}
+
+@layer base {
+  :root {
+    accent-color: var(--brand-accent);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, Helvetica, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-on-page);
+    padding: 16px clamp(10px, 2.5vw, 20px);
+    text-align: center;
+    min-block-size: 100dvb;
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* =========================================================
+     CABECERA, SKIP LINK, SELECTOR DE TEMA Y TABS
+  ========================================================= */
+  .app-header {
+    max-inline-size: 1040px;
+    margin-inline: auto;
+    margin-block-end: 18px;
+  }
+
+  .header-top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-block-end: 8px;
+  }
+
+  .theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--bg-tabs);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    max-inline-size: 100%;
+  }
+
+  .theme-btn {
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tab-idle-fg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    min-block-size: 32px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .theme-btn[aria-pressed="true"] {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-fg);
+    border-color: currentColor;
+  }
+
+  h1.app-title {
+    color: var(--text-on-page);
+    text-shadow: 0 3px 0 var(--brand-red-deep), 0 6px 14px rgba(0, 0, 0, 0.35);
+    font-size: clamp(1.5rem, 1.15rem + 2.1vw, 2.5rem);
+    margin-block: 4px;
+    letter-spacing: 0.3px;
+    line-height: 1.18;
+  }
+
+  p.app-subtitle {
+    font-size: clamp(0.9rem, 0.85rem + 0.3vw, 1rem);
+    margin: 0 0 16px 0;
+    color: var(--text-on-page-soft);
+  }
+
+  /* Tabs en una sola fila sin wrap */
+  .tabs-list {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    background: var(--bg-tabs);
+    padding: 6px;
+    border-radius: 999px;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .tab-btn {
+    position: relative;
+    flex: none;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--tab-idle-fg);
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 9px 18px 11px;
+    min-block-size: 42px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-fg);
+  }
+
+  .tab-btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 18px;
+    inset-block-end: 4px;
+    border-block-end: 3px solid currentColor;
+    border-radius: 2px;
+  }
+
+  /* =========================================================
+     PANEL DE CONFIGURACIÓN (SOLO PANTALLA)
+  ========================================================= */
+  .panel {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    --focus-ring: var(--focus-panel-ring);
+    max-inline-size: 1040px;
+    margin-inline: auto;
+    margin-block-end: 22px;
+    border-radius: 14px;
+    padding: clamp(14px, 2.2vw, 20px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    text-align: start;
+    border: 1px solid var(--border-divider);
+    border-block-start: 6px solid var(--brand-red);
+  }
+
+  .panel-heading {
+    font-size: clamp(1.05rem, 0.96rem + 0.45vw, 1.25rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-block-end: 12px;
+  }
+
+  .panel-heading:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px 14px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-inline-size: 0;
+  }
+
+  .field label {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .field input[type="number"],
+  .field input[type="text"],
+  .field select {
+    padding: 8px 10px;
+    min-block-size: 40px;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    inline-size: 100%;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--brand-green-action);
+  }
+
+  .checks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-block-start: 14px;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--border-divider);
+    font-size: 0.88rem;
+  }
+
+  .checks-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-block-size: 32px;
+  }
+
+  .checks-row input[type="checkbox"] {
+    inline-size: 18px;
+    block-size: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* Fallback exclusivo para navegadores sin accent-color */
+  @supports not (accent-color: auto) {
+    .checks-row label {
+      position: relative;
+      padding-inline-start: 26px;
+    }
+
+    .checks-row input[type="checkbox"] {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .checks-row input[type="checkbox"] + span::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      inline-size: 18px;
+      block-size: 18px;
+      border: 2px solid var(--border-subtle);
+      border-radius: 4px;
+      background: var(--bg-surface);
+    }
+
+    .checks-row input[type="checkbox"]:checked + span::before {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+
+    .checks-row input[type="checkbox"]:checked + span::after {
+      content: "✓";
+      position: absolute;
+      inset-inline-start: 3px;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .checks-row input[type="checkbox"]:focus-visible + span::before {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-start: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 9px 15px;
+    min-block-size: 40px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn-primary {
+    background: var(--brand-red);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(200, 29, 37, 0.3);
+  }
+
+  .btn-secondary {
+    background: var(--brand-green-action);
+    color: var(--brand-green-action-fg);
+  }
+
+  .btn-neutral {
+    background: var(--neutral-btn-bg);
+    color: var(--neutral-btn-fg);
+    border-color: var(--border-subtle);
+  }
+
+  .btn-gold {
+    background: var(--brand-gold);
+    color: var(--brand-gold-fg);
+  }
+
+  .btn-spotify {
+    background: var(--spotify-btn-bg);
+    color: var(--spotify-btn-fg);
+    box-shadow: 0 3px 8px rgba(21, 128, 61, 0.25);
+  }
+
+  .btn-spotify:hover:not(:disabled) {
+    background: var(--spotify-btn-bg-hover);
+    filter: none;
+  }
+
+  .summary-badge {
+    font-size: 0.84rem;
+    background: var(--bg-surface-muted);
+    color: var(--text-primary);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Editor de canciones desplegable */
+  details.songs-editor {
+    margin-block-start: 14px;
+    border-block-start: 1px solid var(--border-divider);
+    padding-block-start: 10px;
+  }
+
+  details.songs-editor summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--brand-green-heading);
+    font-size: 0.94rem;
+    padding: 6px 0;
+    min-block-size: 36px;
+  }
+
+  .songs-help {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin: 8px 0;
+    line-height: 1.45;
+    background: var(--bg-help);
+    border-inline-start: 4px solid var(--brand-gold);
+    padding: 9px 12px;
+    border-radius: 4px;
+  }
+
+  .songs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .songs-warning {
+    color: var(--status-warn);
+  }
+
+  .songs-ok {
+    color: var(--status-ok);
+  }
+
+  .songs-error {
+    color: var(--status-err);
+  }
+
+  textarea#songs-input {
+    inline-size: 100%;
+    min-block-size: 170px;
+    padding: 10px;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+
+  .songs-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 8px;
+  }
+
+  .tip-print {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-block-start: 10px;
+    line-height: 1.45;
+  }
+
+  /* =========================================================
+     BARRA Y CONTENEDORES QR DE SPOTIFY (AISLADOS EN CLARO)
+  ========================================================= */
+  .spotify-loader {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .spotify-loader-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .spotify-loader-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+
+  .spotify-loader-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .spotify-loader-row input[type="url"] {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+
+  .spotify-loader-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .spotify-loader-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .spotify-load-status {
+    font-weight: 600;
+    color: var(--green-text);
+  }
+
+  .spotify-load-status.is-error {
+    color: var(--red-text);
+  }
+
+  .spotify-setup {
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    font-size: 0.85rem;
+  }
+
+  .spotify-setup summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .spotify-setup-help {
+    margin: 8px 0;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .spotify-redirect-row,
+  .spotify-client-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .spotify-redirect-row code {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    word-break: break-all;
+  }
+
+  .spotify-client-row input {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+  }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+  }
+
+  .spotify-bar {
+    margin-block-start: 14px;
+    padding: 14px;
+    background: var(--bg-spotify);
+    border: 1.5px solid var(--border-spotify);
+    border-inline-start: 5px solid #1db954;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .play-spotify-bar {
+    max-inline-size: 1040px;
+    margin-inline: auto;
+    margin-block: 0 14px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    --focus-ring: var(--focus-panel-ring);
+    border: 1.5px solid var(--border-spotify);
+    border-inline-start: 5px solid #1db954;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    text-align: start;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Aislamiento component-specific-light-dark-theme para todo contenedor QR */
+  .qr-box,
+  .spotify-qr-thumb,
+  .qr-modal-frame,
+  .card-qr-link,
+  .host-qr-wrap {
+    color-scheme: only light;
+    background-color: #ffffff;
+    color: #111827;
+    accent-color: var(--accent-light);
+  }
+
+  .spotify-qr-thumb {
+    inline-size: 150px;
+    block-size: 150px;
+    padding: 6px;
+    border: 2px solid #86efac;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .spotify-qr-thumb:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+  }
+
+  .spotify-qr-thumb svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  .spotify-info {
+    flex: 1 1 200px;
+    min-inline-size: 0;
+  }
+
+  .spotify-info-title {
+    font-weight: 800;
+    color: var(--brand-green-heading);
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-end: 4px;
+  }
+
+  .spotify-info-desc {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-block: 0 6px;
+  }
+
+  .spotify-url-preview {
+    display: inline-block;
+    max-inline-size: 100%;
+    font-size: 0.8rem;
+    color: var(--brand-green-link);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .spotify-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .copy-toast {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--status-ok);
+    min-block-size: 18px;
+    margin-block-start: 4px;
+  }
+
+  /* =========================================================
+     MODAL QR NATIVO (<dialog id="qr-modal">)
+  ========================================================= */
+  dialog.qr-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1.5px solid var(--border-subtle);
+    border-block-start: 6px solid #1db954;
+    border-radius: 16px;
+    max-inline-size: min(380px, calc(100dvw - 24px));
+    inline-size: 100%;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    --focus-ring: var(--focus-panel-ring);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  dialog.qr-dialog[open] {
+    display: block;
+  }
+
+  dialog.qr-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.qr-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .qr-modal-box {
+    padding: 22px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .qr-modal-close {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 12px;
+    border: 1px solid var(--border-subtle);
+    background: var(--neutral-btn-bg);
+    color: var(--neutral-btn-fg);
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-modal-close:hover {
+    filter: brightness(0.95);
+  }
+
+  .qr-modal-box h1 {
+    margin-block: 0 6px;
+    margin-inline: 36px;
+    padding-inline: 0;
+    font-size: 1.2rem;
+    color: var(--brand-green-heading);
+  }
+
+  .qr-modal-box p {
+    margin: 0 0 14px 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .qr-modal-frame {
+    inline-size: 280px;
+    block-size: 280px;
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto 14px auto;
+    padding: 8px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+  }
+
+  .qr-modal-frame svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  .qr-modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .qr-modal-toast {
+    margin-block-start: 8px;
+  }
+
+  /* =========================================================
+     QR Y CABECERA DENTRO DE CARTONES IMPRIMIBLES A4
+  ========================================================= */
+  .card-right-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .card-qr-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1.1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 0.5mm;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .card-qr-svg {
+    display: block;
+  }
+
+  .card-spotify-link {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .card-spotify-link:hover {
+    text-decoration: underline;
+  }
+
+  .theme-bw .card-spotify-link {
+    color: #111111;
+  }
+
+  .layout-3 .card-qr-svg { width: 14.5mm; height: 14.5mm; }
+  .layout-4 .card-qr-svg { width: 12.8mm; height: 12.8mm; }
+  .layout-2 .card-qr-svg { width: 17.5mm; height: 17.5mm; }
+  .layout-1 .card-qr-svg { width: 22mm; height: 22mm; }
+
+  .theme-festive .card-qr-link {
+    border-color: #ffffff;
+  }
+
+  /* Bloque Spotify dentro de la hoja de control del presentador */
+  .host-spotify-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1.4px solid #1db954;
+    background: #f0fdf4;
+    border-radius: 7px;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+  }
+
+  .host-spotify-text {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .host-spotify-title {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #14532d;
+    margin: 0 0 2px 0;
+  }
+
+  .host-spotify-sub {
+    font-size: 7.5pt;
+    color: #374151;
+    margin: 0 0 2px 0;
+    line-height: 1.25;
+  }
+
+  .host-spotify-url {
+    font-size: 7.2pt;
+    color: #15803d;
+    font-weight: 700;
+    word-break: break-all;
+    text-decoration: underline;
+  }
+
+  .host-qr-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 1mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .host-qr-svg {
+    width: 24mm;
+    height: 24mm;
+    display: block;
+  }
+
+  .landscape .host-qr-svg {
+    width: 21mm;
+    height: 21mm;
+  }
+
+  .host-qr-caption {
+    font-size: 5.8pt;
+    font-weight: 800;
+    color: #111111;
+    margin-top: 1px;
+    letter-spacing: 0.2px;
+  }
+
+  .theme-bw .host-spotify-bar {
+    background: #ffffff;
+    border-color: #111111;
+  }
+
+  .theme-bw .host-spotify-title,
+  .theme-bw .host-spotify-url {
+    color: #111111;
+  }
+
+  /* =========================================================
+     VISTA PREVIA DE HOJAS A4 (PANTALLA, SIEMPRE MODO CLARO)
+  ========================================================= */
+  #print-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+    padding-block-end: 36px;
+    padding-inline: 4px;
+  }
+
+  .a4-sheet {
+    color-scheme: only light;
+    background-color: #ffffff;
+    color: #222222;
+    accent-color: var(--accent-light);
+    --focus-ring: var(--focus-panel-light);
+    margin-inline: auto;
+    flex-shrink: 0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .a4-sheet.portrait {
+    width: 210mm;
+    height: 295mm;
+    padding: 6mm 7mm;
+  }
+
+  .a4-sheet.landscape {
+    width: 297mm;
+    height: 208mm;
+    padding: 8mm 8mm;
+  }
+
+  .sheet-grid {
+    display: grid;
+    width: 100%;
+    height: 100%;
+  }
+
+  .layout-1 .sheet-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .layout-2 .sheet-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .layout-3 .sheet-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .layout-4 .sheet-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  /* Ranura individual + líneas de recorte con tijera */
+  .card-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 0;
+  }
+
+  .card-slot-empty {
+    border-color: transparent;
+  }
+
+  .layout-1 .card-slot { padding: 6mm 2mm; }
+  .layout-2 .card-slot { padding: 6mm 0; }
+  .layout-2 .card-slot:not(.last-row) { border-bottom: 1.4px dashed var(--border-cut); }
+  .layout-3 .card-slot { padding: 2.8mm 0; }
+  .layout-3 .card-slot:not(.last-row) { border-bottom: 1.4px dashed var(--border-cut); }
+  .layout-4 .card-slot { padding: 2mm 0; }
+  .layout-4 .card-slot:not(.last-row) { border-bottom: 1.2px dashed var(--border-cut); }
+
+  .cut-icon-h {
+    position: absolute;
+    bottom: -2.6mm;
+    left: 1.5mm;
+    font-size: 10px;
+    line-height: 1;
+    color: #555555;
+    background: #ffffff;
+    padding: 0 3px;
+    z-index: 2;
+  }
+
+  /* =========================================================
+     CUPÓN CLÁSICO 3×9 (15 CANCIONES + 12 HUECOS)
+  ========================================================= */
+  .bingo-card {
+    width: 100%;
+    height: 100%;
+    border: 2.5px solid var(--red-main);
+    border-radius: 9px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .layout-2 .bingo-card { height: 112mm; }
+  .layout-1 .bingo-card { height: 146mm; }
+
+  .card-header {
+    background: #ffffff;
+    border-bottom: 2px solid var(--red-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 10px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .card-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-weight: 900;
+    color: var(--red-main);
+    letter-spacing: 0.2px;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-title-svg {
+    width: 1.05em;
+    height: 1.05em;
+    flex-shrink: 0;
+  }
+
+  .card-sub {
+    color: var(--green-dark);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .card-num-badge {
+    background: var(--green-dark);
+    color: #ffffff;
+    font-weight: 800;
+    border-radius: 5px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+  }
+
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2mm 2.2mm;
+    min-height: 0;
+  }
+
+  .card-grid-3x9 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 1.2mm;
+    min-height: 0;
+  }
+
+  /* Casilla con canción */
+  .c-cell {
+    border: 1.3px solid var(--red-main);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    color: #111827;
+    background: #ffffff;
+    padding: 2px 2.5px;
+    line-height: 1.12;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Huecos decorativos (12 por cartón) */
+  .c-blank {
+    border: 1.1px solid #d7a3a6;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    color: #c81d25;
+    background-color: #fdf2f2;
+  }
+
+  .c-blank.alt-tint {
+    background-color: #eef7f1;
+    border-color: #9ecbb0;
+    color: #1b6b3a;
+  }
+
+  .blank-svg {
+    width: 58%;
+    height: 58%;
+    max-width: 11mm;
+    max-height: 11mm;
+    opacity: 0.72;
+  }
+
+  /* Estilo de hueco: trama diagonal clásica */
+  .blank-hatch .c-blank {
+    background-color: #fdf2f2;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(200, 29, 37, 0.16),
+      rgba(200, 29, 37, 0.16) 2px,
+      transparent 2px,
+      transparent 5.5px
+    );
+  }
+
+  .blank-hatch .c-blank.alt-tint {
+    background-color: #eef7f1;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(11, 79, 44, 0.16),
+      rgba(11, 79, 44, 0.16) 2px,
+      transparent 2px,
+      transparent 5.5px
+    );
+  }
+
+  /* Estilo de hueco: sólido limpio */
+  .blank-solid .c-blank {
+    background-color: #fbe3e4;
+    border-color: #dda5a8;
+  }
+
+  .blank-solid .c-blank.alt-tint {
+    background-color: #d9eee0;
+    border-color: #9ecbb0;
+  }
+
+  /* Pie del cartón */
+  .card-footer {
+    border-top: 1.2px solid #e5e7eb;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3.5px 10px;
+    color: #374151;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .player-line {
+    white-space: nowrap;
+  }
+
+  .player-blank {
+    display: inline-block;
+    border-bottom: 1.1px solid #4b5563;
+    vertical-align: bottom;
+  }
+
+  /* ---- Tamaños específicos por layout ---- */
+  .layout-3 .card-header { padding: 3px 9px; }
+  .layout-3 .card-title { font-size: 12.2pt; }
+  .layout-3 .card-sub { font-size: 7.2pt; }
+  .layout-3 .card-num-badge { font-size: 8.6pt; padding: 3px 8px; }
+  .layout-3 .card-body { padding: 1.8mm 2.2mm; }
+  .layout-3 .card-grid-3x9 { gap: 1.2mm; }
+  .layout-3 .c-cell { font-size: 8.2pt; padding: 2px 2.2px; }
+  .layout-3 .c-cell.len-md { font-size: 7.2pt; }
+  .layout-3 .c-cell.len-lg { font-size: 6.5pt; }
+  .layout-3 .c-cell.len-xl { font-size: 5.9pt; }
+  .layout-3 .card-footer { font-size: 6.9pt; padding: 3px 10px; }
+  .layout-3 .player-blank { width: 38mm; }
+
+  .layout-4 .bingo-card { border-width: 2px; border-radius: 7px; }
+  .layout-4 .card-header { padding: 2px 7px; border-bottom-width: 1.4px; }
+  .layout-4 .card-body { padding: 1mm 1.6mm; }
+  .layout-4 .card-title { font-size: 10.2pt; }
+  .layout-4 .card-sub { font-size: 6.1pt; }
+  .layout-4 .card-num-badge { font-size: 7.4pt; padding: 2px 6px; border-radius: 4px; }
+  .layout-4 .card-grid-3x9 { gap: 1mm; }
+  .layout-4 .c-cell { font-size: 7.2pt; padding: 1.5px 1.8px; border-width: 1px; border-radius: 3px; line-height: 1.06; }
+  .layout-4 .c-cell.len-md { font-size: 6.3pt; }
+  .layout-4 .c-cell.len-lg { font-size: 5.7pt; }
+  .layout-4 .c-cell.len-xl { font-size: 5.1pt; }
+  .layout-4 .c-blank { border-radius: 3px; border-width: 0.9px; }
+  .layout-4 .blank-svg { max-width: 8.5mm; max-height: 8.5mm; }
+  .layout-4 .card-footer { font-size: 6pt; padding: 2px 8px; }
+  .layout-4 .player-blank { width: 32mm; }
+
+  .layout-2 .card-header { padding: 6.5px 12px; border-bottom-width: 2.2px; }
+  .layout-2 .card-title { font-size: 14pt; }
+  .layout-2 .card-sub { font-size: 8.2pt; }
+  .layout-2 .card-num-badge { font-size: 9.8pt; padding: 4px 10px; }
+  .layout-2 .card-body { padding: 2.6mm 2.5mm; }
+  .layout-2 .card-grid-3x9 { gap: 1.4mm; }
+  .layout-2 .c-cell { font-size: 8.6pt; padding: 3px 2.8px; border-width: 1.5px; }
+  .layout-2 .c-cell.len-md { font-size: 7.6pt; }
+  .layout-2 .c-cell.len-lg { font-size: 6.9pt; }
+  .layout-2 .c-cell.len-xl { font-size: 6.2pt; }
+  .layout-2 .blank-svg { max-width: 13mm; max-height: 13mm; }
+  .layout-2 .card-footer { font-size: 7.8pt; padding: 4.5px 12px; }
+  .layout-2 .player-blank { width: 44mm; }
+
+  .layout-1 .bingo-card { border-width: 3.5px; border-radius: 12px; }
+  .layout-1 .card-header { padding: 10px 18px; border-bottom-width: 3px; }
+  .layout-1 .card-title { font-size: 20pt; }
+  .layout-1 .card-sub { font-size: 10.5pt; }
+  .layout-1 .card-num-badge { font-size: 12pt; padding: 6px 12px; }
+  .layout-1 .card-body { padding: 4mm 4mm; }
+  .layout-1 .card-grid-3x9 { gap: 2mm; }
+  .layout-1 .c-cell { font-size: 11.4pt; padding: 5px 4px; border-width: 1.8px; border-radius: 6px; }
+  .layout-1 .c-cell.len-md { font-size: 10pt; }
+  .layout-1 .c-cell.len-lg { font-size: 9pt; }
+  .layout-1 .c-cell.len-xl { font-size: 8.2pt; }
+  .layout-1 .c-blank { border-radius: 6px; border-width: 1.5px; }
+  .layout-1 .blank-svg { max-width: 18mm; max-height: 18mm; }
+  .layout-1 .card-footer { font-size: 9.5pt; padding: 7px 18px; }
+  .layout-1 .player-blank { width: 65mm; }
+
+  /* ---- Temas de impresión ---- */
+  .theme-festive .bingo-card { border-color: var(--red-main); }
+  .theme-festive .card-header { background: var(--red-main); border-bottom: 2.5px solid var(--green-dark); }
+  .theme-festive .card-title { color: #ffffff; }
+  .theme-festive .card-sub { color: #ffe8a3; }
+  .theme-festive .card-num-badge { background: var(--gold); color: #111111; }
+  .theme-festive.blank-solid .c-blank { background-color: #f3c6c9; border-color: var(--red-main); }
+  .theme-festive.blank-solid .c-blank.alt-tint { background-color: #c5e3cf; border-color: var(--green-dark); }
+
+  .theme-classic .bingo-card { border-color: var(--red-main); }
+  .theme-classic .card-header { background: #ffffff; border-bottom: 2px solid var(--red-main); }
+  .theme-classic .card-num-badge { background: #ffffff; color: var(--green-dark); border: 1.8px solid var(--green-dark); }
+  .theme-classic .c-blank { background-color: #fdf6f6; }
+  .theme-classic .c-blank.alt-tint { background-color: #f4faf6; }
+
+  .theme-bw .bingo-card { border-color: #111111; }
+  .theme-bw .card-header { background: #ffffff; border-bottom-color: #111111; }
+  .theme-bw .card-title,
+  .theme-bw .card-sub { color: #111111; }
+  .theme-bw .card-num-badge { background: #ffffff; color: #111111; border: 1.6px solid #111111; }
+  .theme-bw .c-cell { border-color: #222222; color: #000000; }
+  .theme-bw .c-blank,
+  .theme-bw .c-blank.alt-tint { background-color: #ececec; border-color: #555555; color: #444444; }
+  .theme-bw.blank-hatch .c-blank,
+  .theme-bw.blank-hatch .c-blank.alt-tint {
+    background-color: #ffffff;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.22),
+      rgba(0, 0, 0, 0.22) 1.8px,
+      transparent 1.8px,
+      transparent 5px
+    );
+  }
+  .theme-bw.blank-solid .c-blank,
+  .theme-bw.blank-solid .c-blank.alt-tint { background-color: #dcdcdc; border-color: #444444; }
+  .theme-bw .card-footer { background: #ffffff; border-top-color: #888888; color: #111111; }
+
+  .theme-gala .bingo-card { border-color: #b45309; }
+  .theme-gala .card-header { background: #18181b; border-bottom: 2.5px solid #d4af37; }
+  .theme-gala .card-title { color: #fffbeb; }
+  .theme-gala .card-sub { color: #fde68a; }
+  .theme-gala .card-num-badge { background: #d4af37; color: #111111; }
+  .theme-gala .c-blank { background-color: #fffdf5; color: #92400e; border-color: #d97706; }
+  .theme-gala .c-blank.alt-tint { background-color: #f4f4f5; color: #3f3f46; border-color: #71717a; }
+  .theme-gala.blank-solid .c-blank { background-color: #fde68a; border-color: #b45309; }
+  .theme-gala.blank-solid .c-blank.alt-tint { background-color: #e4e4e7; border-color: #52525b; }
+  .theme-gala .card-footer { background: #fffbeb; border-top-color: #fcd34d; color: #78350f; }
+
+  .theme-neon .bingo-card { border-color: #6d28d9; }
+  .theme-neon .card-header { background: linear-gradient(135deg, #2e1065 0%, #6d28d9 100%); border-bottom: 2.5px solid #06b6d4; }
+  .theme-neon .card-title { color: #ffffff; }
+  .theme-neon .card-sub { color: #a5f3fc; }
+  .theme-neon .card-num-badge { background: #22d3ee; color: #0f172a; }
+  .theme-neon .c-blank { background-color: #f5f3ff; color: #6d28d9; border-color: #a78bfa; }
+  .theme-neon .c-blank.alt-tint { background-color: #ecfeff; color: #0e7490; border-color: #67e8f9; }
+  .theme-neon.blank-solid .c-blank { background-color: #ddd6fe; border-color: #7c3aed; }
+  .theme-neon.blank-solid .c-blank.alt-tint { background-color: #cffafe; border-color: #0891b2; }
+  .theme-neon .card-footer { background: #f8fafc; border-top-color: #c4b5fd; color: #3b0764; }
+
+  /* =========================================================
+     HOJA DE CONTROL DEL PRESENTADOR Y PAPELETAS
+  ========================================================= */
+  .host-sheet {
+    text-align: left;
+    padding: 10mm 12mm !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .host-header {
+    border-bottom: 3px solid var(--red-main);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .host-header h2 {
+    margin: 0;
+    font-size: 15pt;
+    color: var(--red-main);
+  }
+
+  .host-header span {
+    font-size: 9pt;
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+
+  .host-note {
+    font-size: 8.6pt;
+    color: #374151;
+    margin: 0 0 10px 0;
+    line-height: 1.35;
+  }
+
+  .host-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+    font-size: 8.8pt;
+  }
+
+  .landscape .host-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4.5px 10px;
+    font-size: 8.3pt;
+  }
+
+  .host-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 4px 7px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  .host-checkbox {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid #222222;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .host-song-text {
+    flex: 1;
+    font-weight: 600;
+    color: #111111;
+    line-height: 1.15;
+  }
+
+  .host-order-box {
+    width: 28px;
+    height: 16px;
+    border-bottom: 1px dotted #666666;
+    font-size: 7pt;
+    color: #666666;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .host-winners-box {
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 2px dashed #999999;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 8.8pt;
+  }
+
+  .winner-slot {
+    border: 1.5px solid var(--green-dark);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #f8fafc;
+  }
+
+  .winner-slot strong {
+    color: var(--green-dark);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .winner-line {
+    border-bottom: 1px solid #666666;
+    height: 18px;
+    margin-bottom: 4px;
+    font-size: 7.8pt;
+    color: #555555;
+  }
+
+  .slips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1.2px dashed #777777;
+    border-left: 1.2px dashed #777777;
+    margin-top: 6px;
+  }
+
+  .slip-item {
+    border-right: 1.2px dashed #777777;
+    border-bottom: 1.2px dashed #777777;
+    padding: 9px 8px;
+    min-height: 22mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 9pt;
+    line-height: 1.15;
+    color: #111111;
+    break-inside: avoid;
+  }
+
+  .slip-tag {
+    font-size: 6.6pt;
+    color: #555555;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .theme-bw .host-header { border-bottom-color: #111111; }
+  .theme-bw .host-header h2,
+  .theme-bw .host-header span,
+  .theme-bw .winner-slot strong { color: #111111; }
+  .theme-bw .winner-slot { border-color: #111111; background: #ffffff; }
+
+  /* =========================================================
+     MODO 2: JUEGO EN PANTALLA (CARTÓN CLÁSICO 3×9)
+  ========================================================= */
+  .play-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-block-end: 14px;
+  }
+
+  .rotate-hint {
+    display: none;
+    font-size: 0.84rem;
+    color: var(--status-play);
+    margin-block-end: 8px;
+  }
+
+  @media screen and (max-width: 720px) {
+    .rotate-hint {
+      display: block;
+    }
+  }
+
+  .play-card-scroll {
+    inline-size: 100%;
+    max-inline-size: 1040px;
+    margin-inline: auto;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+    padding-block-end: 8px;
+  }
+
+  /* Cartón de juego aislado en claro (estilo papel festivo) */
+  .play-card-shell {
+    color-scheme: only light;
+    background-color: #ffffff;
+    color: #1f2937;
+    accent-color: var(--accent-light);
+    --focus-ring: var(--focus-panel-light);
+    min-inline-size: 680px;
+    border: 5px solid var(--red-main);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  }
+
+  .play-card-header {
+    background: var(--red-main);
+    color: #ffffff;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 4px solid var(--green-dark);
+  }
+
+  .play-card-header strong {
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+  }
+
+  .play-card-header span {
+    background: var(--gold);
+    color: #111111;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .play-grid-3x9 {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 100px);
+    gap: 7px;
+    padding: 12px;
+    background: #fffdf9;
+  }
+
+  .cell-play {
+    border: 2px solid var(--red-main);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.15;
+    padding: 6px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    position: relative;
+  }
+
+  .cell-play:hover {
+    background: #fff3f3;
+    transform: scale(1.03);
+  }
+
+  .cell-play.marked,
+  .cell-play[aria-pressed="true"] {
+    background: #166534;
+    border-color: #0b4f2c;
+    color: #ffffff;
+    text-decoration: line-through;
+  }
+
+  .cell-play.marked::before,
+  .cell-play[aria-pressed="true"]::before {
+    content: "✓";
+    font-size: 0.75rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-block-end: 2px;
+    text-decoration: none;
+  }
+
+  .cell-play.row-winner {
+    background: var(--gold);
+    border-color: #92400e;
+    color: #111827;
+    text-decoration: line-through;
+    box-shadow: 0 0 0 2px #fde68a inset;
+  }
+
+  .blank-play {
+    border: 1.5px solid #e2b4b6;
+    border-radius: 8px;
+    background: #fdf2f2;
+    color: var(--red-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .blank-play.alt-tint {
+    background: #eef7f1;
+    border-color: #a6d1b7;
+    color: #1b6b3a;
+  }
+
+  .blank-play svg {
+    width: 34px;
+    height: 34px;
+    opacity: 0.7;
+  }
+
+  .play-card-footer {
+    background: #f8fafc;
+    border-top: 2px solid #e5e7eb;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  .play-status {
+    max-inline-size: 780px;
+    margin: 14px auto 0 auto;
+    min-block-size: 36px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--status-play);
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .play-status.celebrate {
+    background: #ffffff;
+    color: var(--red-main);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .app-footer {
+    margin-block-start: 20px;
+    font-size: 0.88rem;
+    color: var(--text-on-page-soft);
+  }
+
+  /* =========================================================
+     RESPONSIVE Y PUNTERO GRUESO
+  ========================================================= */
+  @media (pointer: coarse) {
+    .btn,
+    .tab-btn,
+    .theme-btn {
+      min-block-size: 44px;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .header-top-bar {
+      justify-content: center;
+    }
+
+    .spotify-bar,
+    .play-spotify-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .spotify-qr-thumb {
+      margin-inline: auto;
+    }
+
+    .spotify-info {
+      text-align: center;
+    }
+
+    .spotify-info-title {
+      justify-content: center;
+    }
+
+    .spotify-actions {
+      justify-content: center;
+    }
+  }
+
+  /* Modo Alto Contraste (Forced Colors Mode) */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid Highlight;
+    }
+
+    .btn,
+    .tab-btn,
+    .theme-btn,
+    .panel,
+    .spotify-bar,
+    .play-spotify-bar,
+    .cell-play,
+    .blank-play,
+    .c-cell,
+    .c-blank,
+    dialog.qr-dialog {
+      border: 1.5px solid CanvasText;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      border-block-end: 3px solid Highlight;
+    }
+
+    .cell-play[aria-pressed="true"] {
+      border: 2.5px solid Highlight;
+    }
+  }
+}
+
+@layer utilities {
+  [hidden] {
+    display: none !important;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    position: fixed;
+    inset-block-start: 10px;
+    inset-inline-start: 10px;
+    z-index: 1000;
+    background: var(--brand-gold);
+    color: var(--brand-gold-fg);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@layer print {
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: auto !important;
+      min-block-size: auto !important;
+    }
+
+    .no-print,
+    .skip-link,
+    dialog {
+      display: none !important;
+    }
+
+    body.mode-print #view-play {
+      display: none !important;
+    }
+
+    body.mode-print #view-print:not([hidden]),
+    body.mode-print #view-print {
+      display: block !important;
+    }
+
+    #print-preview {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 0 !important;
+      overflow: visible !important;
+    }
+
+    .a4-sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .a4-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .a4-sheet.portrait {
+      width: 210mm !important;
+      height: 295mm !important;
+      padding: 6mm 7mm !important;
+    }
+
+    .a4-sheet.landscape {
+      width: 297mm !important;
+      height: 208mm !important;
+      padding: 7mm 8mm !important;
+    }
+
+    .a4-sheet.host-sheet {
+      height: 294mm !important;
+      padding: 10mm 12mm !important;
+    }
+
+    .a4-sheet.landscape.host-sheet {
+      height: 207mm !important;
+    }
+
+    body.mode-play #view-print {
+      display: none !important;
+    }
+
+    body.mode-play #view-play:not([hidden]),
+    body.mode-play #view-play {
+      display: block !important;
+      padding-top: 8mm;
+    }
+
+    body.mode-play .play-card-shell {
+      box-shadow: none !important;
+      min-inline-size: 0 !important;
+    }
+  }
+}
